@@ -88,7 +88,7 @@ cd ComfyUI-Platonic-Nodes
 pip install -e ".[all]"   # or pick atomic extras: .[tokenizer], .[te], .[asr], .[tts], .[music]
 ```
 
-### 2. Run ALL 7 Nodes Locally (Zero APIs, Offline Verification)
+### 2. Run ALL 8 Nodes Locally (Zero APIs, Offline Verification)
 ```bash
 python3 -B demos/run_all_node_demos.py
 python3 -B -m unittest discover -s tests -v
@@ -122,7 +122,7 @@ platonic-bullion-build --input-json my_vectors.json --rank 4 --out my_prior.bull
 | Stage 5 | [`Atlas3D/platonic-music-vae`](https://huggingface.co/Atlas3D/platonic-music-vae) | `021592c11c06` | `3` | `audio_encoders` |
 | Stage 2 | [`Atlas3D/platonic-dit-vit-laces`](https://huggingface.co/Atlas3D/platonic-dit-vit-laces) | `2187aaed363d` | `4` | `platonic_priors` |
 
-### Exp 12 Alpha `t == 0` 3-Host / 9-GPU Breadboard Scoreboard (`10/10` Exit 0 | `19/28 PASS`, `9/28` Honest FLOPs)
+### Exp 12 Alpha `t == 0` 3-Host / 9-GPU Breadboard Scoreboard (`11/11` Exit 0 | `22/32 PASS`, `10/32` Honest FLOPs)
 
 | Experiment ID | Silicon | Pass/Total | Gates |
 |---|---|---|---|
@@ -131,6 +131,7 @@ platonic-bullion-build --input-json my_vectors.json --rank 4 --out my_prior.bull
 | `EXP12-S2-BULLION-LT3-01` | `Tesla V100-PCIE-32GB` | `1/3` | `{"H2_G2_lt3_damped_awq_eliminates_or_cuts_drop": "PASS", "H2_G2_zero_drop_strict": "FLOP", "H2_G1_byo_bullion_sha_and_gate_emitted": "FLOP"}` |
 | `EXP12-S2-TE-COND-01` | `Tesla V100-PCIE-32GB` | `1/2` | `{"H2_COND_G1_flat_1d_2d_rejected_higher_passes": "FLOP", "H2_COND_G2_belnap_00_11_exact_zero_drift": "PASS"}` |
 | `EXP12-S2-TE-VAE-AWQ-01` | `Tesla V100-PCIE-32GB` | `2/3` | `{"H2_G3a_damped_awq_beats_rtn_on_real_te": "FLOP", "H2_G3b_te_awq_passes_flat_proj_roundtrip": "PASS", "H2_G3c_structured_passes_and_isotropic_vetoed": "PASS"}` |
+| `EXP12-S2B-DIT-VIT-LACE-ART-01` | `Tesla V100-PCIE-32GB` | `3/4` | `{"LACE_G1_vl_nogood_orthog_suppression": "PASS", "LACE_G2_nram_dedup_prevents_concept_collapse": "PASS", "LACE_G3_pre1999_art_theory_discriminates_real_vs_pathological": "FLOP", "LACE_G4_belnap_00_11_zero_drift": "PASS"}` |
 | `EXP12-S3-EARS-FLEA-AWQ-01` | `Tesla V100-PCIE-32GB` | `2/3` | `{"H3_G2a_3of3_unseen_langs_lifted_under_32kb": "PASS", "H3_G2b_damped_awq_beats_rtn_3of3": "PASS", "H3_G2c_flat_proj_gate_rejects_r1_passes_r4": "FLOP"}` |
 | `EXP12-S3-EARS-V4-VAD-01` | `NVIDIA GeForce RTX 3090` | `2/3` | `{"H3_G1a_ae1_fix_0ml_vad_plus_ears_ge_98p75_both_sets": "PASS", "H3_G1b_clean_panphon_pass_and_vram_under_40pct_whisper": "FLOP", "H3_G3_4atom_aligner_beats_uniform_and_rms": "PASS"}` |
 | `EXP12-S4-MOUTH-TTS-V7-01` | `NVIDIA GeForce RTX 4090` | `3/3` | `{"H4_G2a_kkvz_balanced_cos_and_1bit_tamper_fail_closed": "PASS", "H4_G2b_slerp_norm_conserved_and_frechet_and_ledger": "PASS", "H4_G1_v7_harmonic_vocoder_beats_v5_v6_with_zero_clip": "PASS"}` |
@@ -140,3 +141,4 @@ platonic-bullion-build --input-json my_vectors.json --rank 4 --out my_prior.bull
 ### Classical Pre-1999 Mathematical Lineage (Zero Math-Washing)
 - Leaf peeling / 2-core: Karp & Sipser (1981), Seidman (1983), Pittel–Spencer–Wormald (1996), Ye (2026).
 - Projection rigidity & mirror-twin anchors: Tutte (1963), Hall (1970), Laman (1970), Sims (1970), McKay (1981), Crippen & Havel (1988), Hendrickson (1992), Connelly (1993).
+- Symmetric orthogonalization, subspace pruning & world art theory: Löwdin (1950), Dow (1899, Notan), Arnheim (1954, visual balance), Munsell (1905) / Itten (1961) / CIE (1976, CIELAB harmony), Birkhoff (1933) / Berlyne (1971, inverted-U aesthetic complexity), Fedorov (1891) / Grünbaum & Shephard (1987, wallpaper/girih symmetry).
