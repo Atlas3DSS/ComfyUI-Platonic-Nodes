@@ -42,11 +42,11 @@ class TestComfyUIPlatonicNodesV3(unittest.TestCase):
             self.assertNotIn("eval(", txt)
             self.assertNotIn("exec(", txt)
 
-    def test_live_comfyui_045_v3_entrypoint_and_all_8_nodes(self):
+    def test_live_comfyui_045_v3_entrypoint_and_all_9_nodes(self):
         mod = load_pkg_as_module()
         ext = asyncio.run(mod.comfy_entrypoint())
         nodes = asyncio.run(ext.get_node_list())
-        self.assertEqual(len(nodes), 8)
+        self.assertEqual(len(nodes), 9)
         by_id = {}
         for cls in nodes:
             sc = cls.define_schema()
@@ -86,6 +86,10 @@ class TestComfyUIPlatonicNodesV3(unittest.TestCase):
 
         out2b = by_id["PlatonicNogoodFleaRadioTuner"].execute("11_both_ratchet", "10_fm101_surgical_lock", 1.0, "small_balanced_awq_int4", "[[1,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0]]", "[[0.5,0,1,0,0,0,0,0],[0,0.5,0,1,0,0,0,0]]")
         self.assertIn("10_fm101_surgical_lock", out2b[1])
+        out2c = by_id["PlatonicBroadcastDDBPopBuffer"].execute(8, "nogood", 4, "[-2, 3, 1, -4, 0, 2, -1, 3]")
+        rec2c = json.loads(out2c[1])
+        self.assertEqual(rec2c["ddb_revisits"], 0)
+        self.assertEqual(rec2c["final_polarity"], "greedy")
         out5 = by_id["PlatonicMusicVAERoundtrip"].execute(audio_in)
         self.assertIn("samples", out5[0])
         self.assertEqual(int((out5[1]["waveform"].abs() >= 0.995).sum().item()), 0)

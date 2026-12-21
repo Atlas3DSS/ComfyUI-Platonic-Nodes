@@ -20,7 +20,7 @@ def _try_import_io():
 
 def _ensure_local_atomic_paths() -> None:
     dev = pathlib.Path(__file__).resolve().parent.parent
-    for name in ("gutenbergs-manifold", "frm-tools", "platonic-te-vae", "atlas-ears", "platonic-tts", "platonic-music-vae", "platonic-dit-vit-laces"):
+    for name in ("gutenbergs-manifold", "frm-tools", "platonic-te-vae", "atlas-ears", "platonic-tts", "platonic-music-vae", "platonic-dit-vit-laces", "platonic-ddb-opcode-pop"):
         cand = dev / name
         if cand.is_dir() and str(cand) not in sys.path:
             sys.path.insert(0, str(cand))
@@ -304,6 +304,63 @@ def build_extension_classes():
             }
             return io.NodeOutput(json.dumps(out.round(5).tolist()), json.dumps(rec, indent=2))
 
+    class PlatonicBroadcastDDBPopBuffer(io.ComfyNode):
+        @classmethod
+        def define_schema(cls) -> io.Schema:
+            return io.Schema(
+                node_id="PlatonicBroadcastDDBPopBuffer",
+                display_name="Platonic Stage 2C: Broadcast DDB Op-Code Pop Buffer (M83)",
+                category="Platonic/2_TE_VAE_Priors",
+                description="4-Lane Fractionalized Subspace DDB + 0-ULP VL n-gram Op-Code Pop + M83 Schmitt Knee Polarity Flip inside a causal broadcast playout buffer.",
+                inputs=[
+                    io.Int.Input("subspace_rank", default=8, min=2, max=16),
+                    io.Combo.Input("initial_polarity", options=["nogood", "greedy"], default="nogood"),
+                    io.Int.Input("lookahead_frames", default=4, min=1, max=16),
+                    io.String.Input("target_opcodes_json", default="[-2, 3, 1, -4, 0, 2, -1, 3]"),
+                ],
+                outputs=[
+                    io.String.Output(display_name="popped_opcodes_json"),
+                    io.String.Output(display_name="ddb_broadcast_receipt_json"),
+                ],
+            )
+
+        @classmethod
+        def execute(cls, subspace_rank: int, initial_polarity: str, lookahead_frames: int, target_opcodes_json: str) -> io.NodeOutput:
+            _ensure_local_atomic_paths()
+            from platonic_ddb_opcode_pop import (
+                BroadcastDelayBuffer4Lane,
+                FractionalizedSubspaceDDB,
+                SchmittKneePolarityFlipper,
+                VLNgramOpcodePopMembrane,
+            )
+
+            sec_raw = [int(x) for x in json.loads(target_opcodes_json)][:subspace_rank]
+            while len(sec_raw) < subspace_rank:
+                sec_raw.append(0)
+            mem = VLNgramOpcodePopMembrane(tuple(sec_raw))
+            ddb = FractionalizedSubspaceDDB(rank=subspace_rank)
+            flipper = SchmittKneePolarityFlipper(initial_polarity=initial_polarity)
+            cur = [0] * subspace_rank
+            for step in range(subspace_rank * 10):
+                ddb.verify_candidate_clean(cur)
+                pop, culprit = mem.probe_1bit(tuple(cur))
+                flipper.step(step, step / max(subspace_rank * 10, 1), popped_1bit=pop)
+                if pop:
+                    break
+                cur = ddb.dynamic_backjump_step(cur, culprit)
+            buf = BroadcastDelayBuffer4Lane(lookahead_frames=lookahead_frames, pop_detector=lambda x: x < 0, repair_fn=abs)
+            emitted = [e for v in cur if (e := buf.push(v)) is not None] + buf.flush()
+            rec = {
+                "subspace_rank": subspace_rank,
+                "queries_to_pop": mem.queries,
+                "ddb_revisits": ddb.revisit_violations,
+                "final_polarity": flipper.polarity,
+                "schmitt_flips": len(flipper.flips),
+                "buffer_pops_repaired": buf.pops_caught_before_emit,
+                "buffer_emitted_len": len(emitted),
+            }
+            return io.NodeOutput(json.dumps(cur), json.dumps(rec, indent=2))
+
     class PlatonicNodesExtension(ComfyExtension):
         async def get_node_list(self) -> list[type[io.ComfyNode]]:
             return [
@@ -314,6 +371,7 @@ def build_extension_classes():
                 PlatonicAtlasEarsVADAndAlign,
                 PlatonicTTSLedgerAndMaster,
                 PlatonicNogoodFleaRadioTuner,
+                PlatonicBroadcastDDBPopBuffer,
                 PlatonicMusicVAERoundtrip,
             ]
 
