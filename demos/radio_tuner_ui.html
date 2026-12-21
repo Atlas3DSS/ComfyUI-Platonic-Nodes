@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platonic Nodes — FM Radio Tuner UX (Monkey-Ball Ratchet + Size/Quant Ladder)</title>
+<style>
+  body { margin:0; background:#0b0e14; color:#e6edf3; font:14px/1.5 system-ui,sans-serif; padding:24px; }
+  .wrap { max-width:980px; margin:0 auto; }
+  .panel { background:#141a24; border:1px solid #2a3447; border-radius:14px; padding:18px; margin-bottom:16px; }
+  .dial-band { background:#090d13; border:2px solid #30363d; border-radius:10px; padding:16px; position:relative; }
+  .freq { font:700 32px/1 ui-monospace,monospace; color:#3fb950; }
+  input[type=range] { width:100%; accent-color:#58a6ff; height:10px; margin:12px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-top:12px; }
+  .kpi { background:#0d1117; border:1px solid #30363d; border-radius:10px; padding:12px; }
+  .kpi .v { font:800 22px/1.2 ui-monospace,monospace; color:#58a6ff; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  button { background:#1f2735; color:#e6edf3; border:1px solid #30363d; border-radius:8px; padding:7px 12px; cursor:pointer; font-weight:600; }
+  button.active { background:#3fb950; color:#090d13; border-color:#3fb950; }
+  .muted { color:#8b949e; font-size:12.5px; }
+</style></head><body>
+<div class="wrap">
+  <h1>Platonic Nodes — FM Radio Tuner UX <span class="muted">(Zero-API Offline Knee Dial)</span></h1>
+  <div class="panel">
+    <div class="dial-band">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <div class="freq" id="freq">FM 101.7 MHz</div>
+        <div id="station" style="color:#d29922;font-weight:700;">10_fm101_surgical_lock (840 B INT4 .ngflea)</div>
+      </div>
+      <input id="tuner" type="range" min="880" max="1080" value="1017" step="1" />
+      <div class="muted" style="display:flex;justify-content:space-between;">
+        <span>88.1 Gentle (452 B)</span><span>95.3 Balanced Knee (840 B)</span><span>101.7 Surgical Lock (840 B)</span><span>107.7 FP32 Ref (6.1 KB)</span>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <strong>4-State Monkey-Ball Ratchet Mode:</strong>
+      <div class="btns" id="modes">
+        <button data-m="00_neither">00 Neither (0.0 Drift)</button>
+        <button data-m="10_greedy_flea">10 Greedy Flea Only</button>
+        <button data-m="01_nogood_flea">01 Nogood Flea Only</button>
+        <button data-m="11_both_ratchet" class="active">11 Both (Monkey-Ball Ratchet)</button>
+      </div>
+      <strong>Backbone Size &times; Quant Tier (ViT / DiT / VAE / TE):</strong>
+      <div class="btns" id="quants">
+        <button data-q="nano_weyl3">Nano · Weyl-A2 3bpw</button>
+        <button data-q="small_awq4" class="active">Small · Balanced AWQ INT4</button>
+        <button data-q="base_fp8">Base · FP8-E4M3</button>
+        <button data-q="base_bf16">Base · BF16 Mixed</button>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="kpi"><div class="muted">Nogood Pruned (%)</div><div class="v" id="k-ng">100.0%</div></div>
+      <div class="kpi"><div class="muted">Target Prompt Kept (%)</div><div class="v" id="k-pos" style="color:#3fb950;">99.99%</div><div class="muted">vs Naive CFG: 31.05%</div></div>
+      <div class="kpi"><div class="muted">Micro-Flea Size</div><div class="v" id="k-sz">840 B</div></div>
+      <div class="kpi"><div class="muted">Lowdin NRAM eRank</div><div class="v" id="k-er">5.91</div><div class="muted">raw: 2.87 (cos 0.874)</div></div>
+    </div>
+  </div>
+</div>
+<script>
+const PRESETS = {"00_fm88_gentle": {"algo": "orth_nogood_flea_int4", "rank": 2, "alpha": 0.5, "bytes": 452, "nogood_suppression_pct": 57.49, "pos_preserved_pct": 100.0, "knee_utility": 0.5749}, "01_fm95_balanced_knee": {"algo": "orth_nogood_flea_int4", "rank": 4, "alpha": 0.75, "bytes": 840, "nogood_suppression_pct": 93.75, "pos_preserved_pct": 99.99, "knee_utility": 0.9373}, "10_fm101_surgical_lock": {"algo": "orth_nogood_flea_int4", "rank": 4, "alpha": 1.0, "bytes": 840, "nogood_suppression_pct": 100.0, "pos_preserved_pct": 99.99, "knee_utility": 0.9998}, "11_fm107_full_fp32_ref": {"algo": "orth_nogood_flea_fp32", "rank": 4, "alpha": 1.0, "bytes": 6144, "nogood_suppression_pct": 99.94, "pos_preserved_pct": 100.0, "knee_utility": 0.9994}};
+let mode = "11_both_ratchet";
+function render() {
+  const v = Number(document.getElementById("tuner").value) / 10.0;
+  document.getElementById("freq").textContent = "FM " + v.toFixed(1) + " MHz";
+  let key = "10_fm101_surgical_lock";
+  if (v < 91.5) key = "00_fm88_gentle";
+  else if (v < 98.5) key = "01_fm95_balanced_knee";
+  else if (v >= 104.5) key = "11_fm107_full_fp32_ref";
+  const p = PRESETS[key];
+  document.getElementById("station").textContent = key + " (" + p.bytes + " B " + p.algo + ")";
+  const ng = mode === "00_neither" || mode === "10_greedy_flea" ? 0.0 : p.nogood_suppression_pct;
+  const pos = mode === "00_neither" ? 100.0 : p.pos_preserved_pct;
+  const er = (mode === "10_greedy_flea" || mode === "11_both_ratchet") ? "5.91" : "2.87";
+  document.getElementById("k-ng").textContent = ng.toFixed(2) + "%";
+  document.getElementById("k-pos").textContent = pos.toFixed(2) + "%";
+  document.getElementById("k-sz").textContent = p.bytes + " B";
+  document.getElementById("k-er").textContent = er;
+}
+document.getElementById("tuner").addEventListener("input", render);
+document.querySelectorAll("#modes button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#modes button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); mode = b.dataset.m; render();
+}));
+document.querySelectorAll("#quants button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#quants button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+}));
+render();
+</script></body></html>

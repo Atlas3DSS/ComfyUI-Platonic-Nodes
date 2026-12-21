@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfyui-platonic-nodes"
+version = "0.1.0"
+description = "Single ComfyUI V3 Registry wrapper linking all atomic Atlas Platonic tools (Tokenizer -> TE/VAE/Bullion Priors -> Atlas Ears/Whisper -> Platonic TTS -> Music VAE) with SHA-256-pinned HF auto-download"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24,<3.0",
+  "huggingface-hub>=0.24,<2.0",
+]
+
+[project.optional-dependencies]
+tokenizer = ["gutenbergs-manifold @ git+https://github.com/Atlas3DSS/gutenbergs-manifold.git"]
+te = [
+  "frm-tools @ git+https://github.com/Atlas3DSS/frm-tools.git",
+  "gutenbergs-slide-deck @ git+https://github.com/Atlas3DSS/gutenbergs-slide-deck.git",
+  "platonic-te-vae @ git+https://github.com/Atlas3DSS/platonic-te-vae.git",
+]
+asr = ["atlas-ears @ git+https://github.com/Atlas3DSS/atlas-ears.git"]
+tts = ["platonic-tts @ git+https://github.com/Atlas3DSS/platonic-tts.git"]
+music = ["platonic-music-vae @ git+https://github.com/Atlas3DSS/platonic-music-vae.git"]
+all = [
+  "gutenbergs-manifold @ git+https://github.com/Atlas3DSS/gutenbergs-manifold.git",
+  "frm-tools @ git+https://github.com/Atlas3DSS/frm-tools.git",
+  "gutenbergs-slide-deck @ git+https://github.com/Atlas3DSS/gutenbergs-slide-deck.git",
+  "platonic-te-vae @ git+https://github.com/Atlas3DSS/platonic-te-vae.git",
+  "atlas-ears @ git+https://github.com/Atlas3DSS/atlas-ears.git",
+  "platonic-tts @ git+https://github.com/Atlas3DSS/platonic-tts.git",
+  "platonic-music-vae @ git+https://github.com/Atlas3DSS/platonic-music-vae.git",
+]
+
+[project.urls]
+Repository = "https://github.com/Atlas3DSS/ComfyUI-Platonic-Nodes"
+
+[tool.comfy]
+PublisherId = "atlas3dss"
+DisplayName = "Platonic Nodes"
+requires-comfyui = ">=0.45.0"

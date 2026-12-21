@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-21T07:03:00Z",
+  "certifies_zero_unknowns": false,
+  "repos": {
+    "Atlas3D/platonic-tokenizers": {
+      "schema_version": 1,
+      "stage": 1,
+      "repo_id": "Atlas3D/platonic-tokenizers",
+      "license": "Apache-2.0",
+      "certifies_zero_unknowns": false,
+      "prereg_sha256": "ff15bf9f94ca4e9085dc886c2ad89b2bc9dbff31a0f06227f49dbd754f583670",
+      "files": [
+        {
+          "filename": "exp12_s1_tokenizer_results.json",
+          "bytes": 2735,
+          "sha256": "0f5a0a3b06a9095b3af59a994cb5b2dd0b230cec19e7b648750215019043e33c",
+          "folder_key": "platonic_tokenizers"
+        },
+        {
+          "filename": "gutenbergs_manifold.py",
+          "bytes": 19720,
+          "sha256": "dc8f8cec3ec891b7ee06cab64cb763145fe33b84a67b7d161367402746f3a017",
+          "folder_key": "platonic_tokenizers"
+        }
+      ],
+      "revision": "d6cd7728901b1591b102fd33db5f9190a0883ef1"
+    },
+    "Atlas3D/platonic-priors-starter": {
+      "schema_version": 1,
+      "stage": 2,
+      "repo_id": "Atlas3D/platonic-priors-starter",
+      "license": "Apache-2.0",
+      "certifies_zero_unknowns": false,
+      "prereg_sha256": "ff15bf9f94ca4e9085dc886c2ad89b2bc9dbff31a0f06227f49dbd754f583670",
+      "files": [
+        {
+          "filename": "exp12_s2_bullion_lt3_results.json",
+          "bytes": 5010,
+          "sha256": "146173f353601e1dce411a9182d2100cab77135891d3f89b850fe6892b464b7b",
+          "folder_key": "platonic_priors"
+        },
+        {
+          "filename": "global27_sparse_prior_coords_32d.json",
+          "bytes": 19132,
+          "sha256": "115f4f62a4cdf7aed4f8bb14b7f4e2f486de5d14ea7ff22cc81080ca2d86146d",
+          "folder_key": "platonic_priors"
+        },
+        {
+          "filename": "gutenberg27_r1.bullion",
+          "bytes": 2847,
+          "sha256": "67b745f339db160a1744820ea7a84a7214f2590f567cc091cf316eea0ea87480",
+          "folder_key": "platonic_priors"
+        },
+        {
+          "filename": "gutenberg27_r16.bullion",
+          "bytes": 17454,
+          "sha256": "33deca078239df169508c003908857a84f9eb3f366eb0ace586af33338c1c2c0",
+          "folder_key": "platonic_priors"
+        },
+        {
+          "filename": "gutenberg27_r2.bullion",
+          "bytes": 3831,
+          "sha256": "134f75b35ce94ede8ad56d080801155d9e0d944daaba69be62486120d6cadbc1",
+          "folder_key": "platonic_priors"
+        },
+        {
+          "filename": "gutenberg27_r24.bullion",
+          "bytes": 25274,
+          "sha256": "0643d426a24b46a65f288bd36f6a97effa192c06d9345177bf63a148a546c81f",
+          "folder_key": "platonic_priors"
+        },
+        {
+          "filename": "gutenberg27_r4.bullion",
+          "bytes": 5799,
+          "sha256": "e760dd5ed49bea7b5fa60f45d786cb80b688068cd9c56c53f4ae4fefea21412a",
+          "folder_key": "platonic_priors"
+        },
+        {
+          "filename": "prosody_style_starter.bullion",
+          "bytes": 1042,
+          "sha256": "1accbf60af86833e890a5b63acd1e78de5076ec1f5e3408739b504247d1b6e5f",
+          "folder_key": "platonic_priors"
+        }
+      ],
+      "revision": "06098d286b674497984a720cb72b14bff38bdd28"
+    },
+    "Atlas3D/platonic-te-vae": {
+      "schema_version": 1,
+      "stage": 2,
+      "repo_id": "Atlas3D/platonic-te-vae",
+      "license": "Apache-2.0",
+      "certifies_zero_unknowns": false,
+      "prereg_sha256": "ff15bf9f94ca4e9085dc886c2ad89b2bc9dbff31a0f06227f49dbd754f583670",
+      "files": [
+        {
+          "filename": "balanced_awq_and_weyl_a2_recipe.json",
+          "bytes": 406,
+          "sha256": "9f4ab42c51a8be1a174452da42934e5c4bcec81604bee7c4d3385097add38603",
+          "folder_key": "text_encoders"
+        },
+        {
+          "filename": "exp12_s2_te_conditioning_results.json",
+          "bytes": 2160,
+          "sha256": "201aab0ed819e9e535e9c382cddc35ed2e520ccbf30ef28043e90692dd814433",
+          "folder_key": "text_encoders"
+        },
+        {
+          "filename": "exp12_s2_te_vae_awq_results.json",
+          "bytes": 1211,
+          "sha256": "31aea8a92904b00b9f5bc64e68221c19bdc09ca6e05fdc0edd575c9e6d1d8582",
+          "folder_key": "text_encoders"
+        },
+        {
+          "filename": "weyl_a2_codebook_64.safetensors",
+          "bytes": 600,
+          "sha256": "9415d7d2c9d92266a783fa4282e566c76bbe407aae640bbeccc6353344f18653",
+          "folder_key": "text_encoders"
+        }
+      ],
+      "revision": "0c77ca1bae4d5ef32ed093baa0cdd29e6d22b101"
+    },
+    "Atlas3D/atlas-ears": {
+      "schema_version": 1,
+      "stage": 3,
+      "repo_id": "Atlas3D/atlas-ears",
+      "license": "Apache-2.0",
+      "certifies_zero_unknowns": false,
+      "prereg_sha256": "ff15bf9f94ca4e9085dc886c2ad89b2bc9dbff31a0f06227f49dbd754f583670",
+      "files": [
+        {
+          "filename": "aligner_4atom_config.json",
+          "bytes": 278,
+          "sha256": "98cd62852edb76ed27b77c849c44bcc348a029085680d5ceeecc0457b91f4b26",
+          "folder_key": "whisper"
+        },
+        {
+          "filename": "atlas_ears_v0_mixed_bf16.safetensors",
+          "bytes": 90063244,
+          "sha256": "08b19af0394c61fd3ee795809478f8a35ba5ec71399da01d70ff01571ae92d0d",
+          "folder_key": "whisper"
+        },
+        {
+          "filename": "config.json",
+          "bytes": 1707,
+          "sha256": "94a2cc0d2d725992b1306628d380bb8ccfa112589b3d1e06d3a0e1609d7cb8e9",
+          "folder_key": "whisper"
+        },
+        {
+          "filename": "exp12_s3_ears_flea_awq_results.json",
+          "bytes": 5801,
+          "sha256": "1c2ec5533a8beaf9e5cf140e5fca24dda9f5aad614c2ec631fbe1d4099c14d1f",
+          "folder_key": "whisper"
+        },
+        {
+          "filename": "exp12_s3_ears_v4_vad_results.json",
+          "bytes": 5716,
+          "sha256": "f413570ca3242de8259db1cffbeda34117cda16edeb5860d1f4f987b0761c12f",
+          "folder_key": "whisper"
+        },
+        {
+          "filename": "vad_0ml_config.json",
+          "bytes": 203,
+          "sha256": "e1a28fc8589edff17bd1df20373ad7ac68e70b4957826f3360a126b66f688a28",
+          "folder_key": "whisper"
+        }
+      ],
+      "revision": "71e20af48f6a6ca4a77051b89de6b57376b7c46b"
+    },
+    "Atlas3D/atlas-tts": {
+      "schema_version": 1,
+      "stage": 4,
+      "repo_id": "Atlas3D/atlas-tts",
+      "license": "Apache-2.0",
+      "certifies_zero_unknowns": false,
+      "prereg_sha256": "ff15bf9f94ca4e9085dc886c2ad89b2bc9dbff31a0f06227f49dbd754f583670",
+      "files": [
+        {
+          "filename": "atlas_cleanroom_tts_v5_ctc_aligner_int4pack.safetensors",
+          "bytes": 194798,
+          "sha256": "493e393451fb06fc63b904ad24118a3ac0d864ff81c762497310fec459ff882b",
+          "folder_key": "tts"
+        },
+        {
+          "filename": "atlas_tts_v6_panphon_skeleton_int4.safetensors",
+          "bytes": 228954,
+          "sha256": "ff6c86024a247f68b771ac092ec19c92c4d077257647b6a3c5eb7a00168d0f2f",
+          "folder_key": "tts"
+        },
+        {
+          "filename": "atlas_tts_v6_panphon_spk1272_flea_int4.safetensors",
+          "bytes": 1820,
+          "sha256": "89592585774de4282c5f28d440dbca5c2461f7b61e21cb6a2bcce1acab1a1881",
+          "folder_key": "tts"
+        },
+        {
+          "filename": "atlas_tts_v6_panphon_spk1988_flea_int4.safetensors",
+          "bytes": 1820,
+          "sha256": "b8c8d156a91984bf5bd704f92f3c578098ed2a69e7b3c2c01539e18af89c0663",
+          "folder_key": "tts"
+        },
+        {
+          "filename": "exp12_s4_mouth_tts_v7_results.json",
+          "bytes": 2814,
+          "sha256": "dd57ca590e2f11bf8776bab133d82fdbe2a7ce0c7d687090008c7b19425b252d",
+          "folder_key": "tts"
+        },
+        {
+          "filename": "vocoder_v7_harmonic_config.json",
+          "bytes": 383,
+          "sha256": "7f6a34a827439f35c9d99876c8f9d43e2dc75b092ea89e04f29600bb66585e27",
+          "folder_key": "tts"
+        }
+      ],
+      "revision": "56198babd939dc42733cc92e32385bd8a65f692a"
+    },
+    "Atlas3D/platonic-tts-voices": {
+      "schema_version": 1,
+      "stage": 4,
+      "repo_id": "Atlas3D/platonic-tts-voices",
+      "license": "MIT",
+      "certifies_zero_unknowns": false,
+      "prereg_sha256": "ff15bf9f94ca4e9085dc886c2ad89b2bc9dbff31a0f06227f49dbd754f583670",
+      "files": [
+        {
+          "filename": "custom_voice_00_pocket.kkvz",
+          "bytes": 2174,
+          "sha256": "4e673f3fabd7e4bf8a3066faaa5a810d69d912cbadb0635093a0573dc7f0da90",
+          "folder_key": "platonic_voices"
+        },
+        {
+          "filename": "custom_voice_01_balanced.kkvz",
+          "bytes": 2934,
+          "sha256": "7e78449aca322fb2adbdbb44d217ee555f714f5823965c4518e25a50316b5d07",
+          "folder_key": "platonic_voices"
+        },
+        {
+          "filename": "custom_voice_10_studio.kkvz",
+          "bytes": 13040,
+          "sha256": "55ac9b5803457a6c67c281b7d17ba2d034d44df1ca670408a5376b626c3c8c5e",
+          "folder_key": "platonic_voices"
+        },
+        {
+          "filename": "custom_voice_11_lossless.kkvz",
+          "bytes": 482666,
+          "sha256": "1e22b7a09f755eb970f988b0102e94fb14b1b3a2dc6d3af2c89fb4278b22cdc3",
+          "folder_key": "platonic_voices"
+        },
+        {
+          "filename": "kkvz_dials_summary.json",
+          "bytes": 1319,
+          "sha256": "91413ae025086c31c3ddb730e7568e0023db9db2b899c5155be953165518aa40",
+          "folder_key": "platonic_voices"
+        },
+        {
+          "filename": "starter_pronunciation_ledger.txt",
+          "bytes": 256,
+          "sha256": "65152ff7be18bbf6f3baefb02e85631cf05e24a7a1c46ecd91435e0abc04ee39",
+          "folder_key": "platonic_voices"
+        }
+      ],
+      "revision": "e8a56f7e0a7beeef5d4857a9784730959823a9ee"
+    },
+    "Atlas3D/platonic-music-vae": {
+      "schema_version": 1,
+      "stage": 5,
+      "repo_id": "Atlas3D/platonic-music-vae",
+      "license": "Apache-2.0",
+      "certifies_zero_unknowns": false,
+      "prereg_sha256": "ff15bf9f94ca4e9085dc886c2ad89b2bc9dbff31a0f06227f49dbd754f583670",
+      "files": [
+        {
+          "filename": "composers_logic_ohc_presets.json",
+          "bytes": 486,
+          "sha256": "b1f66848308ded0f9592834c1fc980decee08a398763002bc5a9dbffc0594cee",
+          "folder_key": "audio_encoders"
+        },
+        {
+          "filename": "exp12_s5_music_vae_results.json",
+          "bytes": 1762,
+          "sha256": "350f1bf6178d687a39709fb28510fa3e4b863b3b9fde0705d1d166580400bf93",
+          "folder_key": "audio_encoders"
+        },
+        {
+          "filename": "htk_mel_128_48k.safetensors",
+          "bytes": 1049784,
+          "sha256": "dc47bcc20f32916ac70c69dd4af372dabab0b6ae14f895a3511f148b9c8d4ea6",
+          "folder_key": "audio_encoders"
+        }
+      ],
+      "revision": "021592c11c06b533a9e1d65c16f78a3beaa23ca4"
+    },
+    "Atlas3D/platonic-dit-vit-laces": {
+      "schema_version": 1,
+      "stage": 2,
+      "repo_id": "Atlas3D/platonic-dit-vit-laces",
+      "license": "Apache-2.0",
+      "certifies_zero_unknowns": false,
+      "files": [
+        {
+          "filename": "exp12_s2b_dit_vit_lace_art_results.json",
+          "bytes": 4932,
+          "sha256": "677c5f247516b027ae5702fe1df37784f95fe599714ee8351602cb91c2b36248",
+          "folder_key": "platonic_priors"
+        },
+        {
+          "filename": "radio_tuner_presets.json",
+          "bytes": 872,
+          "sha256": "ca9956a7505d44f25914d624d401d1539b2b1354050d11bf8c6fc6ae5fccde06",
+          "folder_key": "platonic_priors"
+        },
+        {
+          "filename": "size_quant_ladder_matrix.json",
+          "bytes": 1139,
+          "sha256": "23f69b783a1d4b8ecec54b9053c801a029c635cf2628c5001214ef135c7523c0",
+          "folder_key": "platonic_priors"
+        },
+        {
+          "filename": "starter_anti_slop_r4.ngflea",
+          "bytes": 1372,
+          "sha256": "a39187b0071b81b10778239d74df3b4c18604276c41994b5cca6ee625d11fe10",
+          "folder_key": "platonic_priors"
+        }
+      ],
+      "revision": "2187aaed363da715becd3889bc78b2494a1b6e39"
+    }
+  },
+  "size_quant_ladder": {
+    "schema": "platonic.size_quant_ladder/v1",
+    "applies_to": [
+      "ViT",
+      "DiT",
+      "VAE",
+      "TextEncoder",
+      "AtlasEars",
+      "AtlasTTS",
+      "MusicVAE"
+    ],
+    "note": "Even with Plato's Keys / Fleas minimizing backbone dependence, real ComfyUI users run 6GB-96GB cards; every backbone ships across size x quant tiers (zero pickle, .safetensors/.gguf).",
+    "sizes": [
+      "nano",
+      "small",
+      "base"
+    ],
+    "quants": [
+      {
+        "tier": "weyl_a2_3bpw",
+        "bits_per_weight": 3.0,
+        "format": ".w2.xz / .safetensors",
+        "note": "Bit-exact C++20/Python reload (max_abs_diff=0.0)"
+      },
+      {
+        "tier": "balanced_awq_int4_g64",
+        "bits_per_weight": 4.25,
+        "format": ".safetensors",
+        "note": "MUST use balanced sqrt(act_rms/w_rms) clamped [0.25,4.0]"
+      },
+      {
+        "tier": "fp8_e4m3",
+        "bits_per_weight": 8.0,
+        "format": ".safetensors",
+        "note": "Ada/Blackwell fast Tensor Core native"
+      },
+      {
+        "tier": "bf16_mixed",
+        "bits_per_weight": 16.0,
+        "format": ".safetensors",
+        "note": "BF16 trunk + FP32 boundary/abstain heads (CPU-cast load)"
+      }
+    ]
+  }
+}

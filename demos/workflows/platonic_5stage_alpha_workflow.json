@@ -1,0 +1,66 @@
+{
+  "schema": "comfyui.platonic_5stage_alpha_demo/v1",
+  "description": "5-Stage Platonic Nodes V3 Breadboard Workflow (Tokenizer -> Bullion/Gate -> TTS Master -> Atlas Ears VAD/Align -> Music Audio-VAE)",
+  "nodes": [
+    {
+      "id": 1,
+      "type": "PlatonicTokenizerEncode",
+      "inputs": {
+        "text": "Platonic Nodes 2026: Seikilos epitaph."
+      }
+    },
+    {
+      "id": 2,
+      "type": "PlatonicLoadBullionPrior",
+      "inputs": {
+        "bullion_file": "gutenberg27_r16.bullion",
+        "auto_download": true
+      }
+    },
+    {
+      "id": 3,
+      "type": "PlatonicBuildBullionPrior",
+      "inputs": {
+        "rank": 2
+      }
+    },
+    {
+      "id": 4,
+      "type": "PlatonicFlatProjectionGate",
+      "inputs": {
+        "rank": 4
+      }
+    },
+    {
+      "id": 5,
+      "type": "PlatonicTTSLedgerAndMaster",
+      "inputs": {
+        "text": "Seikilos!",
+        "ledger_rules": "Seikilos => say-kee-loss"
+      }
+    },
+    {
+      "id": 6,
+      "type": "PlatonicAtlasEarsVADAndAlign",
+      "inputs": {
+        "k_splits": 4
+      },
+      "links": {
+        "audio": [
+          5,
+          2
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "PlatonicMusicVAERoundtrip",
+      "links": {
+        "audio": [
+          5,
+          2
+        ]
+      }
+    }
+  ]
+}
