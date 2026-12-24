@@ -40,7 +40,11 @@ def register_folder_paths() -> dict[str, str]:
 
 
 def verify_sha256(path: pathlib.Path, expected_sha256: str) -> None:
-    got = hashlib.sha256(path.read_bytes()).hexdigest()
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    got = h.hexdigest()
     if got != expected_sha256:
         raise ValueError(f"SHA-256 mismatch for {path.name}: expected {expected_sha256}, got {got}")
 

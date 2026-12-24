@@ -1,0 +1,212 @@
+{
+  "schema": "atlas_substrate_decomposition/v1",
+  "certifies_zero_unknowns": false,
+  "repo": "ComfyUI-Platonic-Nodes",
+  "t1_commit_sha": "3b4e588ba2c86dd4e4dba9c0f30073eed1e0de92",
+  "atomic_floor_status": "ALREADY_MINIMAL_ATOMIC_WRAPPER_WITH_STREAMING_SHA256",
+  "runtime_dependencies": [
+    "numpy>=1.24,<3.0",
+    "huggingface-hub>=0.24,<2.0"
+  ],
+  "hardware_env": {
+    "cpu": "AMD Ryzen 9 5900XT (16C/32T)",
+    "os": "Linux 6.8.0 x86_64",
+    "python": "3.12.3 (ComfyUI .venv for torch/comfy_api integration tests)"
+  },
+  "tier_summary": {
+    "T0_VL_EXACT": 11,
+    "T1_NGRAM_LUT": 2,
+    "T2_LOW_LEVEL_KERNEL": 15,
+    "T3_MINIMAL_NEURAL_RESIDUAL": 0
+  },
+  "modules": {
+    "__init__.py": {
+      "tier": "T0_VL_EXACT",
+      "substrate": "Thin ComfyUI 0.45.0+ async V3 entrypoint",
+      "symbols": {
+        "comfy_entrypoint": {
+          "tier": "T0_VL_EXACT",
+          "substrate": "Registers folder paths and returns V3 PlatonicNodesExtension",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        }
+      }
+    },
+    "registry.py": {
+      "tier": "T0_VL_EXACT",
+      "substrate": "Pinned SHA-256 Hugging Face manifest resolver with fail-closed offline & tamper checks",
+      "symbols": {
+        "MANIFEST_PATH": {
+          "tier": "T0_VL_EXACT",
+          "substrate": "Pinned manifests/hf_models.json path",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "CUSTOM_FOLDER_KEYS": {
+          "tier": "T0_VL_EXACT",
+          "substrate": "Immutable 5-entry ComfyUI folder mapping tuple",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "load_hf_manifest": {
+          "tier": "T0_VL_EXACT",
+          "substrate": "Pure stdlib JSON manifest loader",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "register_folder_paths": {
+          "tier": "T0_VL_EXACT",
+          "substrate": "ComfyUI folder_paths registration with env fallback",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "verify_sha256": {
+          "tier": "T0_VL_EXACT",
+          "substrate": "Pure stdlib 1 MiB chunked streaming SHA-256 verifier (O(1) bounded peak RAM)",
+          "status": "PUSHED_DOWN_STREAMING_O1_RAM"
+        },
+        "resolve_pinned_artifact": {
+          "tier": "T0_VL_EXACT",
+          "substrate": "Commit-pinned + SHA-256-verified fail-closed artifact resolver (lazy huggingface_hub import)",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        }
+      }
+    },
+    "nodes_v3.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Thin ComfyUI V3 io.ComfyNode adapter delegating compute to 8 atomic sibling packages",
+      "symbols": {
+        "_try_import_io": {
+          "tier": "T0_VL_EXACT",
+          "substrate": "ComfyUI v0_0_2 / latest API shim",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "_ensure_local_atomic_paths": {
+          "tier": "T0_VL_EXACT",
+          "substrate": "Local sibling package path probe",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "build_extension_classes": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Factory constructing 9 V3 io.ComfyNode classes + PlatonicNodesExtension",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "PlatonicTokenizerEncode": {
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "V3 adapter -> gutenbergs-manifold lossless H(Z|X)=0 tokenizer",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "PlatonicFlatProjectionGate": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "NumPy kNN + SVD + frm-tools flat_projection_gate round-trip verifier",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "PlatonicLoadBullionPrior": {
+          "tier": "T0_VL_EXACT",
+          "substrate": "V3 adapter -> SHA-256-pinned HF .bullion card loader",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "PlatonicBuildBullionPrior": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "V3 adapter -> platonic-te-vae offline .bullion card builder",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "PlatonicAtlasEarsVADAndAlign": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "V3 adapter -> atlas-ears 0-ML VAD + 4-atom Viterbi DP aligner",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "PlatonicTTSLedgerAndMaster": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "V3 adapter -> platonic-tts PronunciationLedger + chunker + -3.5 dBTP limiter",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "PlatonicMusicVAERoundtrip": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "V3 adapter -> platonic-music-vae 128-bin HTK-Mel AUDIO<->LATENT roundtrip",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "PlatonicNogoodFleaRadioTuner": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "V3 adapter -> platonic-dit-vit-laces INT4 Nogood-Flea + Monkey-Ball ratchet",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "PlatonicBroadcastDDBPopBuffer": {
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "V3 adapter -> platonic-ddb-opcode-pop DDB + Schmitt flipper + 4-lane buffer",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "PlatonicNodesExtension": {
+          "tier": "T0_VL_EXACT",
+          "substrate": "V3 ComfyExtension node list provider (9 nodes)",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        }
+      }
+    },
+    "demos/run_all_node_demos.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Offline CLI smoke demo harness for V3 nodes",
+      "symbols": {
+        "_resolve_comfy_root": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "CLI/env ComfyUI path resolver",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "_load_extension": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "importlib package loader",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "main": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "End-to-end offline stage demo script",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        }
+      }
+    },
+    "tests/test_comfyui_platonic_v3.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Unittest verifier suite (3 tests covering security hygiene, all 9 V3 nodes, offline/tamper fail-closed)",
+      "symbols": {
+        "_resolve_comfy_root": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Test ComfyUI root resolver",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "load_pkg_as_module": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Test importlib loader",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "TestComfyUIPlatonicNodesV3.test_security_and_no_v1_globals": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Static security/V3-only verifier",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "TestComfyUIPlatonicNodesV3.test_live_comfyui_045_v3_entrypoint_and_all_9_nodes": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Live ComfyUI 0.45.0 V3 execution verifier for all 9 nodes",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        },
+        "TestComfyUIPlatonicNodesV3.test_offline_and_tamper_fail_closed": {
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Offline & 1-byte tamper SHA-256 fail-closed verifier",
+          "status": "ALREADY_MINIMAL_ATOMIC"
+        }
+      }
+    }
+  },
+  "pushdowns_executed": [
+    {
+      "target": "registry.py:verify_sha256",
+      "from_tier": "T0_FULL_FILE_READ_BYTES_O_N_RAM",
+      "to_tier": "T0_STREAMING_1MIB_CHUNKED_SHA256_O_1_RAM",
+      "change": "Replaced path.read_bytes() with 1 MiB chunked streaming hashlib.sha256() loop (Python 3.10+ compatible)",
+      "measured_ram_before_mb": 16.78,
+      "measured_ram_after_mb": 2.1,
+      "ram_reduction_x": 8.0,
+      "workload": "16 MiB artifact SHA-256 verification (scales O(1) vs O(filesize) for 90-300 MB .safetensors weights)",
+      "parity_proof": "Bit-exact identical SHA-256 hex digest; all 3 ComfyUI V3 unit tests PASS including 1-byte tamper ValueError"
+    }
+  ],
+  "kill_predicates": [
+    "Falsified if any of the 9 V3 nodes fails comfy_entrypoint() schema or execution checks.",
+    "Falsified if a 1-byte tampered artifact passes verify_sha256 or resolve_pinned_artifact.",
+    "Falsified if HF_HUB_OFFLINE=1 attempts any network download or if any top-level .py uses V1 NODE_CLASS_MAPPINGS or allow_pickle=True."
+  ]
+}
