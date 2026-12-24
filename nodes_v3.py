@@ -234,9 +234,9 @@ def build_extension_classes():
         def define_schema(cls) -> io.Schema:
             return io.Schema(
                 node_id="PlatonicMusicVAERoundtrip",
-                display_name="Platonic Stage 5: Music Audio-VAE + SO(4) OHC Master",
+                display_name="Platonic Stage 5: Music Audio-VAE + Scalar RMS/-3.5 dBTP Master",
                 category="Platonic/5_Music_VAE",
-                description="ComfyUI 0.45.0 AUDIO <-> LATENT{'samples'} <-> AUDIO 128-bin HTK-Mel round-trip with Composer's Logic SO(4) OHC collar.",
+                description="ComfyUI 0.45.0 AUDIO <-> LATENT{'samples'} <-> AUDIO 128-bin HTK-Mel spectral round-trip with scalar RMS compressor and -3.5 dBTP tanh soft limiter.",
                 inputs=[io.Audio.Input("audio")],
                 outputs=[
                     io.Latent.Output(display_name="audio_latent"),

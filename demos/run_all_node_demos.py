@@ -3,27 +3,52 @@
 and prints Who / What / Where / Why / How / What-Fails receipts for every stage."""
 from __future__ import annotations
 
+import argparse
 import asyncio
 import importlib.util
 import json
 import math
+import os
 import pathlib
 import sys
 
 import numpy as np
 import torch
 
-COMFY_ROOT = pathlib.Path("/home/orwel/dev_genius/ComfyUI")
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
-if str(COMFY_ROOT) not in sys.path:
-    sys.path.insert(0, str(COMFY_ROOT))
-spec = importlib.util.spec_from_file_location("comfyui_platonic_nodes", str(REPO_ROOT / "__init__.py"), submodule_search_locations=[str(REPO_ROOT)])
-mod = importlib.util.module_from_spec(spec)
-sys.modules["comfyui_platonic_nodes"] = mod
-spec.loader.exec_module(mod)
+
+
+def _resolve_comfy_root(cli_root: str | None = None) -> pathlib.Path:
+    if cli_root:
+        return pathlib.Path(cli_root).expanduser().resolve()
+    env_root = os.environ.get("COMFYUI_ROOT")
+    if env_root:
+        return pathlib.Path(env_root).expanduser().resolve()
+    for cand in (REPO_ROOT.parent / "ComfyUI", REPO_ROOT.parents[1]):
+        if (cand / "comfy_api").is_dir():
+            return cand.resolve()
+    return (REPO_ROOT.parent / "ComfyUI").resolve()
+
+
+def _load_extension(comfy_root: pathlib.Path):
+    if str(comfy_root) not in sys.path:
+        sys.path.insert(0, str(comfy_root))
+    spec = importlib.util.spec_from_file_location(
+        "comfyui_platonic_nodes",
+        str(REPO_ROOT / "__init__.py"),
+        submodule_search_locations=[str(REPO_ROOT)],
+    )
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["comfyui_platonic_nodes"] = mod
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="Run ComfyUI-Platonic-Nodes V3 local demos.")
+    ap.add_argument("--comfyui-root", default=None, help="Path to ComfyUI root (overrides COMFYUI_ROOT env var).")
+    args = ap.parse_args()
+    mod = _load_extension(_resolve_comfy_root(args.comfyui_root))
     ext = asyncio.run(mod.comfy_entrypoint())
     nodes = {cls.define_schema().node_id: cls for cls in asyncio.run(ext.get_node_list())}
     print(f"Loaded {len(nodes)} ComfyUI V3 Platonic Nodes: {list(nodes.keys())}")

@@ -11,13 +11,23 @@ import unittest
 import numpy as np
 import torch
 
-COMFY_ROOT = pathlib.Path("/home/orwel/dev_genius/ComfyUI")
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
+def _resolve_comfy_root() -> pathlib.Path:
+    env_root = os.environ.get("COMFYUI_ROOT")
+    if env_root:
+        return pathlib.Path(env_root).expanduser().resolve()
+    for cand in (REPO_ROOT.parent / "ComfyUI", REPO_ROOT.parents[1]):
+        if (cand / "comfy_api").is_dir():
+            return cand.resolve()
+    return (REPO_ROOT.parent / "ComfyUI").resolve()
+
+
 def load_pkg_as_module():
-    if str(COMFY_ROOT) not in sys.path:
-        sys.path.insert(0, str(COMFY_ROOT))
+    comfy_root = _resolve_comfy_root()
+    if str(comfy_root) not in sys.path:
+        sys.path.insert(0, str(comfy_root))
     if str(REPO_ROOT.parent) not in sys.path:
         sys.path.insert(0, str(REPO_ROOT.parent))
     spec = importlib.util.spec_from_file_location(

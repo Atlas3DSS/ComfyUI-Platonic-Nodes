@@ -17,8 +17,11 @@
   .muted { color:#8b949e; font-size:12.5px; }
 </style></head><body>
 <div class="wrap">
-  <h1>Platonic Nodes — FM Radio Tuner UX <span class="muted">(Zero-API Offline Knee Dial)</span></h1>
+  <h1>Platonic Nodes — FM Radio Tuner UX <span class="muted">(Static Pre-Recorded Preset Explorer · certifies_zero_unknowns: false)</span></h1>
   <div class="panel">
+    <div class="muted" style="margin-bottom:10px;padding:8px 10px;background:#0d1117;border:1px solid #30363d;border-radius:8px;">
+      <strong>Disclosure:</strong> All KPI numbers below are <strong>static pre-recorded Exp 12 S2B preset metrics</strong> (not live inference computations). Use ComfyUI node <code>PlatonicNogoodFleaRadioTuner</code> for live vector pruning.
+    </div>
     <div class="dial-band">
       <div style="display:flex;justify-content:space-between;align-items:baseline;">
         <div class="freq" id="freq">FM 101.7 MHz</div>
@@ -30,32 +33,41 @@
       </div>
     </div>
     <div style="margin-top:12px;">
-      <strong>4-State Monkey-Ball Ratchet Mode:</strong>
+      <strong>4-State Monkey-Ball Ratchet Mode (Preset Lookup):</strong>
       <div class="btns" id="modes">
         <button data-m="00_neither">00 Neither (0.0 Drift)</button>
         <button data-m="10_greedy_flea">10 Greedy Flea Only</button>
         <button data-m="01_nogood_flea">01 Nogood Flea Only</button>
         <button data-m="11_both_ratchet" class="active">11 Both (Monkey-Ball Ratchet)</button>
       </div>
-      <strong>Backbone Size &times; Quant Tier (ViT / DiT / VAE / TE):</strong>
+      <strong>Backbone Size &times; Quant Tier (Manifest Spec Lookup — ViT / DiT / VAE / TE):</strong>
       <div class="btns" id="quants">
-        <button data-q="nano_weyl3">Nano · Weyl-A2 3bpw</button>
-        <button data-q="small_awq4" class="active">Small · Balanced AWQ INT4</button>
-        <button data-q="base_fp8">Base · FP8-E4M3</button>
-        <button data-q="base_bf16">Base · BF16 Mixed</button>
+        <button data-q="nano_weyl3">Nano · Weyl-A2 3.25 bpw eff.</button>
+        <button data-q="small_awq4" class="active">Small · Balanced AWQ INT4 (4.25 bpw)</button>
+        <button data-q="base_fp8">Base · FP8-E4M3 (8.00 bpw)</button>
+        <button data-q="base_bf16">Base · BF16 Mixed (16.00 bpw)</button>
       </div>
     </div>
     <div class="grid">
-      <div class="kpi"><div class="muted">Nogood Pruned (%)</div><div class="v" id="k-ng">100.0%</div></div>
-      <div class="kpi"><div class="muted">Target Prompt Kept (%)</div><div class="v" id="k-pos" style="color:#3fb950;">99.99%</div><div class="muted">vs Naive CFG: 31.05%</div></div>
-      <div class="kpi"><div class="muted">Micro-Flea Size</div><div class="v" id="k-sz">840 B</div></div>
-      <div class="kpi"><div class="muted">Lowdin NRAM eRank</div><div class="v" id="k-er">5.91</div><div class="muted">raw: 2.87 (cos 0.874)</div></div>
+      <div class="kpi"><div class="muted">Preset Nogood Pruned (%)</div><div class="v" id="k-ng">100.0%</div><div class="muted">static Exp 12 S2B preset</div></div>
+      <div class="kpi"><div class="muted">Preset Target Kept (%)</div><div class="v" id="k-pos" style="color:#3fb950;">99.99%</div><div class="muted">static preset (vs Naive CFG: 31.05%)</div></div>
+      <div class="kpi"><div class="muted">Micro-Flea Size</div><div class="v" id="k-sz">840 B</div><div class="muted">packed .ngflea bytes</div></div>
+      <div class="kpi"><div class="muted">Preset Lowdin NRAM eRank</div><div class="v" id="k-er">5.91</div><div class="muted">static raw: 2.87 (cos 0.874)</div></div>
+      <div class="kpi"><div class="muted">Selected Quant Tier</div><div class="v" id="k-bpw" style="color:#d29922;">4.25 bpw</div><div class="muted" id="k-tier-note">small · .safetensors · g64 FP16 scale</div></div>
     </div>
   </div>
 </div>
 <script>
+// Static pre-recorded Exp 12 S2B presets (not live computed metrics; certifies_zero_unknowns: false)
 const PRESETS = {"00_fm88_gentle": {"algo": "orth_nogood_flea_int4", "rank": 2, "alpha": 0.5, "bytes": 452, "nogood_suppression_pct": 57.49, "pos_preserved_pct": 100.0, "knee_utility": 0.5749}, "01_fm95_balanced_knee": {"algo": "orth_nogood_flea_int4", "rank": 4, "alpha": 0.75, "bytes": 840, "nogood_suppression_pct": 93.75, "pos_preserved_pct": 99.99, "knee_utility": 0.9373}, "10_fm101_surgical_lock": {"algo": "orth_nogood_flea_int4", "rank": 4, "alpha": 1.0, "bytes": 840, "nogood_suppression_pct": 100.0, "pos_preserved_pct": 99.99, "knee_utility": 0.9998}, "11_fm107_full_fp32_ref": {"algo": "orth_nogood_flea_fp32", "rank": 4, "alpha": 1.0, "bytes": 6144, "nogood_suppression_pct": 99.94, "pos_preserved_pct": 100.0, "knee_utility": 0.9994}};
+const QUANT_TIERS = {
+  "nano_weyl3": {"bpw": "3.25 bpw", "note": "nano · 3.0 payload + 0.25 FP16 scale (3.50 w/ FP32, g64)"},
+  "small_awq4": {"bpw": "4.25 bpw", "note": "small · 4.0 payload + 0.25 FP16 scale (g64 balanced AWQ)"},
+  "base_fp8": {"bpw": "8.00 bpw", "note": "base · FP8-E4M3 .safetensors (Tensor Core native)"},
+  "base_bf16": {"bpw": "16.00 bpw", "note": "base · BF16 trunk + FP32 boundary/abstain heads"}
+};
 let mode = "11_both_ratchet";
+let quant = "small_awq4";
 function render() {
   const v = Number(document.getElementById("tuner").value) / 10.0;
   document.getElementById("freq").textContent = "FM " + v.toFixed(1) + " MHz";
@@ -64,6 +76,7 @@ function render() {
   else if (v < 98.5) key = "01_fm95_balanced_knee";
   else if (v >= 104.5) key = "11_fm107_full_fp32_ref";
   const p = PRESETS[key];
+  const q = QUANT_TIERS[quant];
   document.getElementById("station").textContent = key + " (" + p.bytes + " B " + p.algo + ")";
   const ng = mode === "00_neither" || mode === "10_greedy_flea" ? 0.0 : p.nogood_suppression_pct;
   const pos = mode === "00_neither" ? 100.0 : p.pos_preserved_pct;
@@ -72,6 +85,8 @@ function render() {
   document.getElementById("k-pos").textContent = pos.toFixed(2) + "%";
   document.getElementById("k-sz").textContent = p.bytes + " B";
   document.getElementById("k-er").textContent = er;
+  document.getElementById("k-bpw").textContent = q.bpw;
+  document.getElementById("k-tier-note").textContent = q.note;
 }
 document.getElementById("tuner").addEventListener("input", render);
 document.querySelectorAll("#modes button").forEach(b => b.addEventListener("click", () => {
@@ -80,7 +95,7 @@ document.querySelectorAll("#modes button").forEach(b => b.addEventListener("clic
 }));
 document.querySelectorAll("#quants button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("#quants button").forEach(x => x.classList.remove("active"));
-  b.classList.add("active");
+  b.classList.add("active"); quant = b.dataset.q; render();
 }));
 render();
 </script></body></html>

@@ -33,7 +33,7 @@
 ### Stage 2B — `PlatonicNogoodFleaRadioTuner` (`Atlas3DSS/platonic-dit-vit-laces`)
 ![Stage 2B Nogood-Flea Radio Tuner](demos/gifs/stage2b_nogood_flea_radio_tuner.gif)
 
-- **Who:** DiT/ViT & ComfyUI artists who want surgical negative prompting without wrecking their positive prompt, plus an interactive FM Radio Tuner dial (`demos/radio_tuner_ui.html`) across **Size × Quant** tiers (`nano/small/base` × `Weyl-A2 3bpw / Balanced AWQ INT4 / FP8 / BF16`).
+- **Who:** DiT/ViT & ComfyUI artists who want surgical negative prompting without wrecking their positive prompt, plus a static preset explorer (`demos/radio_tuner_ui.html`, pre-recorded Exp 12 S2B KPIs) across **Size × Quant** tiers (`nano/small/base` × `Weyl-A2 3.25/3.50 bpw eff. / Balanced AWQ INT4 4.25 bpw / FP8 8.0 bpw / BF16 16.0 bpw`).
 - **What:** **Prompt-to-Nogood-Flea Maker** (`840 B` / `0.82 KB` INT4 `.ngflea` sparse subspace pruning: `100.0%` nogood suppression + `99.99%` target preservation vs naive CFG `31.05%`!) + **Löwdin (1950) Symmetric NRAM** (`erank 2.87 -> 5.91` at `0.874` cosine vs Gram-Schmidt `0.365`) + **4-State Monkey-Ball Ratchet** (`00_neither` `0.0` drift / `10_greedy_flea` / `01_nogood_flea` / `11_both_ratchet`) + **Pre-1999 World Art Theory** (Dow 1899 Notan, Arnheim 1954 balance, Munsell/Itten/CIELAB harmony, Birkhoff/Berlyne inverted-U, Fedorov/Grünbaum symmetry).
 - **Where:** `Platonic/2_TE_VAE_Priors` -> [`Atlas3DSS/platonic-dit-vit-laces`](https://github.com/Atlas3DSS/platonic-dit-vit-laces) -> HF [`Atlas3D/platonic-dit-vit-laces`](https://huggingface.co/Atlas3D/platonic-dit-vit-laces) | Interactive UI: [`demos/radio_tuner_ui.html`](demos/radio_tuner_ui.html).
 - **Why:** Naive negative-prompt subtraction bleeds `68.95%` of correlated positive target energy; orthogonal sparse-pruning micro-fleas delete ONLY the nogood subspace in `O(d*r)` ops.
@@ -58,7 +58,7 @@
 ![Stage 4 Platonic TTS .kkvz & v7 Mastering](demos/gifs/stage4_tts_kkvz_slerp_v7.gif)
 
 - **Who:** ComfyUI voice/narration/dubbing creators tired of `522 KB` unverified `.kkv` dumps, mispronounced names/terms, norm-bloated voice blends, and clipped TTS outputs.
-- **What:** Full independent fork of `DJZ-KokoroTTS` (MIT) + clean-room Apache-2.0 PanPhon-24 TTS (`224 KB` INT4 skeleton + `0.59 KB` speaker Fleas): 2-bit `.kkvz` voice cartridges (`179x` smaller at `01_balanced`, `min_cos=0.999919`, 1-bit tamper -> `TIER_3_WALL_TOUCH`), norm-conserved SLERP & 2–4 voice Fréchet barycenter (`0.000%` norm drift), deterministic `PronunciationLedger`, and `-3.5 dBTP` v7 harmonic mastering (`+1.03 dB` formant SNR over v5, `0` clipped samples).
+- **What:** Full independent fork of `DJZ-KokoroTTS` (MIT) + clean-room Apache-2.0 PanPhon-24 TTS (`224 KB` INT4 skeleton + `0.59 KB` speaker Fleas): 2-bit `.kkvz` voice cartridges (`179x` smaller at `01_balanced`, `min_cos=0.999919`, 1-bit tamper -> `TIER_3_WALL_TOUCH`), norm-conserved SLERP & 2–4 voice Fréchet barycenter (`<1e-6` relative norm error per `platonic_tts/kokoro_manifold_core.py:192`), deterministic `PronunciationLedger`, and `-3.5 dBTP` v7 harmonic mastering (`+1.03 dB` formant SNR over v5, `0` clipped samples).
 - **Where:** `Platonic/4_Platonic_TTS` -> [`Atlas3DSS/platonic-tts`](https://github.com/Atlas3DSS/platonic-tts) -> HF [`Atlas3D/atlas-tts`](https://huggingface.co/Atlas3D/atlas-tts) & [`Atlas3D/platonic-tts-voices`](https://huggingface.co/Atlas3D/platonic-tts-voices).
 - **Why:** Fixes pronunciation pain points deterministically (`Name => phonetic-guide`) with auditable SHA-256 ledgers and guarantees broadcast-safe zero-clipping `AUDIO`.
 - **How:** Enter script + `term => pronunciation` rules -> optional `AUDIO` input -> get safe sentence chunks + `ledger_sha256` + `-3.5 dBTP` mastered `AUDIO`.
@@ -67,10 +67,10 @@
 ---
 
 ### Stage 5 — `PlatonicMusicVAERoundtrip` (`Atlas3DSS/platonic-music-vae`)
-![Stage 5 Music Audio-VAE & SO(4) OHC](demos/gifs/stage5_music_ohc_vae.gif)
+![Stage 5 Music Audio-VAE & Scalar RMS Limiter](demos/gifs/stage5_music_ohc_vae.gif)
 
 - **Who:** ComfyUI audio/music builders working with ACE-Step / Stable Audio / AudioLDM / YuE `AUDIO <-> LATENT` pipelines.
-- **What:** ComfyUI `0.45.0`-compliant `AUDIO <-> LATENT{"samples"} <-> AUDIO` 48 kHz 128-bin HTK-Mel Audio-VAE paired with Composer's Logic `SO(4)` OHC compressive collar + `-3.5 dBTP` limiter (`16,716 -> 0` clipped samples, spectral neighborhood round-trip verified at `r=16`).
+- **What:** ComfyUI `0.45.0`-compliant `AUDIO <-> LATENT{"samples"} <-> AUDIO` 48 kHz 128-bin HTK-Mel spectral round-trip paired with a scalar RMS gain compressor + `-3.5 dBTP` `tanh` soft limiter (`16,716 -> 0` clipped samples, spectral neighborhood round-trip verified at `r=16`; note: stores unquantized STFT phase separately in the latent dict during round-trip).
 - **Where:** `Platonic/5_Music_VAE` -> [`Atlas3DSS/platonic-music-vae`](https://github.com/Atlas3DSS/platonic-music-vae) -> HF [`Atlas3D/platonic-music-vae`](https://huggingface.co/Atlas3D/platonic-music-vae).
 - **Why:** Uncollared polyphonic mixes clip harshly (`16,716` samples) and fold high-frequency aliasing (`> 12 kHz`) straight into audio VAEs.
 - **How:** Wire any `AUDIO` -> `PlatonicMusicVAERoundtrip` -> get ComfyUI `LATENT` (`samples` `[1, 128, T']`) + zero-clip mastered `AUDIO`.
@@ -88,11 +88,11 @@ cd ComfyUI-Platonic-Nodes
 pip install -e ".[all]"   # or pick atomic extras: .[tokenizer], .[te], .[asr], .[tts], .[music]
 ```
 
-### 2. Run ALL 8 Nodes Locally (Zero APIs, Offline Verification)
+### 2. Run ALL 9 Nodes Locally (Zero APIs, Offline Verification)
 ```bash
-python3 -B demos/run_all_node_demos.py
-python3 -B -m unittest discover -s tests -v
-sha256sum -c SHA256SUMS.txt
+COMFYUI_ROOT=/path/to/ComfyUI python3 -B demos/run_all_node_demos.py
+COMFYUI_ROOT=/path/to/ComfyUI python3 -B -m unittest discover -s tests -v
+sha256sum --strict -c SHA256SUMS.txt
 ```
 - Drag-and-drop starter workflow: [`demos/workflows/platonic_5stage_alpha_workflow.json`](demos/workflows/platonic_5stage_alpha_workflow.json)
 - Build your own `.bullion` prior offline (CLI):
@@ -142,3 +142,8 @@ platonic-bullion-build --input-json my_vectors.json --rank 4 --out my_prior.bull
 - Leaf peeling / 2-core: Karp & Sipser (1981), Seidman (1983), Pittel–Spencer–Wormald (1996), Ye (2026).
 - Projection rigidity & mirror-twin anchors: Tutte (1963), Hall (1970), Laman (1970), Sims (1970), McKay (1981), Crippen & Havel (1988), Hendrickson (1992), Connelly (1993).
 - Symmetric orthogonalization, subspace pruning & world art theory: Löwdin (1950), Dow (1899, Notan), Arnheim (1954, visual balance), Munsell (1905) / Itten (1961) / CIE (1976, CIELAB harmony), Birkhoff (1933) / Berlyne (1971, inverted-U aesthetic complexity), Fedorov (1891) / Grünbaum & Shephard (1987, wallpaper/girih symmetry).
+
+### Limitations & PVF Kill Predicates
+- **`certifies_zero_unknowns: false`.** Local unit tests (`tests/test_comfyui_platonic_v3.py`) verify V3 node schema compliance, offline fail-closed SHA-256 tamper rejection, and synthetic fixture round-trips; full live ComfyUI GUI canvas execution and real user audio/diffusion workloads are outside unit-test scope.
+- `demos/radio_tuner_ui.html` displays static pre-recorded Exp 12 S2B preset metrics and manifest quant-tier specs, not live inference outputs.
+- **PVF Kill Predicates:** Falsified if (a) any V3 node fails `comfy_entrypoint()` schema/execution checks or allows `allow_pickle=True`, (b) any 1-byte tampered HF artifact passes `resolve_pinned_artifact()`, (c) `HF_HUB_OFFLINE=1` triggers any network call, or (d) any advertised quant tier omits per-group scale overhead in `manifests/hf_models.json`.

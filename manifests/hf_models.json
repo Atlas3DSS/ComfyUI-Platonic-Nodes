@@ -345,9 +345,12 @@
     "quants": [
       {
         "tier": "weyl_a2_3bpw",
-        "bits_per_weight": 3.0,
+        "payload_bits_per_weight": 3.0,
+        "bits_per_weight": 3.25,
+        "bits_per_weight_fp32_scale": 3.5,
+        "group_size": 64,
         "format": ".w2.xz / .safetensors",
-        "note": "Bit-exact C++20/Python reload (max_abs_diff=0.0)"
+        "note": "3.0 bpw payload + 0.25 bpw FP16 scale (3.50 bpw w/ FP32 scale, g=64); bit-exact C++20/Python reload (max_abs_diff=0.0)"
       },
       {
         "tier": "balanced_awq_int4_g64",
